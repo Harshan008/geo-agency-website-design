@@ -10,7 +10,7 @@ import { JsonLd, absoluteUrl, areaServed, graph, ids, webPageSchema } from "@/li
 
 const path = "/industries/home-services"
 const description =
-  "How home-service businesses — cleaning, pest control, water tank cleaning, repairs and similar — can be discovered and accurately described in AI-assisted search. GEO audits and fixes by Lumen, Chennai."
+  "How home-service businesses — cleaning, pest control, water tank cleaning, repairs and similar — can be discovered and accurately described in AI-assisted search. GEO audits and fixes by Lumencito, Chennai."
 
 export const metadata: Metadata = {
   title: "GEO for Home-Service Businesses",
@@ -155,7 +155,7 @@ export default function HomeServicesPage() {
 
           <section className="flex flex-col gap-5">
             <h2 className="text-2xl font-semibold tracking-tight">
-              What Lumen audits and improves
+              What Lumencito audits and improves
             </h2>
             <ul className="flex flex-col gap-4">
               {improvements.map((item) => (

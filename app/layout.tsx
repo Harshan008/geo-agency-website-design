@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   description: site.shortDescription,
   applicationName: site.name,
   alternates: { canonical: "/" },
-  // Favicons generated from the Lumen logo — sources in public/brand/.
+  // Favicons generated from the Lumencito logo — sources in public/brand/.
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },

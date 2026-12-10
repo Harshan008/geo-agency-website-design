@@ -8,12 +8,12 @@ import { results, site } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Results",
   description:
-    "How Lumen documents GEO experiments and teardowns: problem, diagnosis, intervention, evidence, observed result and limitations. Current entries are labelled illustrative examples.",
+    "How Lumencito documents GEO experiments and teardowns: problem, diagnosis, intervention, evidence, observed result and limitations. Current entries are labelled illustrative examples.",
   alternates: { canonical: "/results" },
   openGraph: {
     title: `Results — ${site.name}`,
     description:
-      "How Lumen documents GEO experiments and teardowns, including their limitations.",
+      "How Lumencito documents GEO experiments and teardowns, including their limitations.",
     url: "/results",
   },
 }

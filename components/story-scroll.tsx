@@ -52,7 +52,7 @@ const beats = [
   {
     eyebrow: "Where this stands",
     title: "New, and open about it",
-    body: "Lumen is new. I don't have client case studies yet, so I publish experiments and teardowns instead. You can judge the thinking before you hire me. The goal is a web where the best answer wins, not the loudest, and where trust comes from evidence, not ad spend.",
+    body: "Lumencito is new. I don't have client case studies yet, so I publish experiments and teardowns instead. You can judge the thinking before you hire me. The goal is a web where the best answer wins, not the loudest, and where trust comes from evidence, not ad spend.",
     link: { label: "Read the experiments", href: "/results" },
   },
 ] as const
@@ -170,7 +170,7 @@ export function StoryScroll() {
 
   return (
     <section
-      aria-label="The story behind Lumen"
+      aria-label="The story behind Lumencito"
       className="border-b border-border/60"
     >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">

@@ -130,7 +130,7 @@ export function Hero() {
           </h1>
 
           <p className="max-w-lg text-pretty text-lg leading-relaxed text-muted-foreground">
-            Lumen is a founder-led Generative Engine Optimization consultancy
+            Lumencito is a founder-led Generative Engine Optimization consultancy
             based in Chennai, India. We help businesses make their brand,
             services and expertise easier for AI-assisted search systems such as
             ChatGPT, Gemini and Perplexity to discover, understand and

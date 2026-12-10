@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     absolute: `${site.name} | Generative Engine Optimization (GEO) Agency in Chennai`,
   },
   description:
-    "Lumen helps businesses improve how their brand and services are discovered and understood in AI-assisted search. GEO audits, content, entity and technical optimization, based in Chennai, India.",
+    "Lumencito helps businesses improve how their brand and services are discovered and understood in AI-assisted search. GEO audits, content, entity and technical optimization, based in Chennai, India.",
   alternates: { canonical: "/" },
 }
 
@@ -203,7 +203,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Evidence"
             title="Experiments and teardowns, not vanity metrics"
-            description="How we document GEO work: what was tested, what changed, what was observed and what it does not prove. The two studies below are labelled illustrative examples of the method; documented Lumen experiments will be published here as they complete."
+            description="How we document GEO work: what was tested, what changed, what was observed and what it does not prove. The two studies below are labelled illustrative examples of the method; documented Lumencito experiments will be published here as they complete."
           />
           <CtaLink href="/results" variant="secondary" withArrow>
             See all results

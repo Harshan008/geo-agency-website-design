@@ -160,7 +160,7 @@ export default function GeoAgencyChennaiPage() {
 
           <section className="flex flex-col gap-4">
             <h2 className="text-2xl font-semibold tracking-tight">
-              Problems Lumen helps Chennai businesses solve
+              Problems Lumencito helps Chennai businesses solve
             </h2>
             <ul className="flex flex-col gap-3">
               {problems.map((p) => (
@@ -201,7 +201,7 @@ export default function GeoAgencyChennaiPage() {
               Which AI platforms are checked
             </h2>
             <p className="leading-relaxed text-foreground/85">
-              Lumen checks {answerEngines.join(", ")} by default, and other
+              Lumencito checks {answerEngines.join(", ")} by default, and other
               surfaces where relevant to your customers. Each platform retrieves
               and presents sources differently, so results are reported per
               platform rather than as one combined score.
@@ -255,7 +255,7 @@ export default function GeoAgencyChennaiPage() {
 
           <section className="flex flex-col gap-4">
             <h2 className="text-2xl font-semibold tracking-tight">
-              What Lumen cannot guarantee
+              What Lumencito cannot guarantee
             </h2>
             <ul className="flex flex-col gap-3">
               {cannotPromise.map((item) => (
@@ -266,7 +266,7 @@ export default function GeoAgencyChennaiPage() {
               ))}
             </ul>
             <p className="leading-relaxed text-foreground/85">
-              What Lumen can do is improve how ready your business is to be
+              What Lumencito can do is improve how ready your business is to be
               found and understood, and show you — with dated records — what we
               observed.
             </p>
@@ -274,7 +274,7 @@ export default function GeoAgencyChennaiPage() {
 
           <section className="flex flex-col gap-4">
             <h2 className="text-2xl font-semibold tracking-tight">
-              Working with Lumen in Chennai
+              Working with Lumencito in Chennai
             </h2>
             <p className="leading-relaxed text-foreground/85">
               {site.name} is based in Chennai, Tamil Nadu. {site.serviceArea}{" "}
@@ -283,7 +283,7 @@ export default function GeoAgencyChennaiPage() {
                 local and home-service businesses in Chennai
               </Link>
               , where customers often ask AI tools which providers serve their
-              area and what a service includes. Lumen also works with businesses
+              area and what a service includes. Lumencito also works with businesses
               in other industries.
             </p>
             <p className="leading-relaxed text-foreground/85">

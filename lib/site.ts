@@ -1,13 +1,13 @@
 export const site = {
-  name: "Lumen",
-  shortName: "Lumen",
+  name: "Lumencito",
+  shortName: "Lumencito",
   // Canonical origin. Every canonical tag, sitemap URL, Open Graph URL and
   // JSON-LD @id is built from this one value. www is the host production
   // serves with a valid certificate and the host the site links to.
   domain: "https://www.lumencito.com",
   tagline: "Generative Engine Optimization",
   description:
-    "Lumen is a founder-led Generative Engine Optimization (GEO) consultancy based in Chennai, India. We help businesses make their brand, services and expertise easier for AI-assisted search systems such as ChatGPT, Gemini and Perplexity to discover, understand and accurately cite.",
+    "Lumencito is a founder-led Generative Engine Optimization (GEO) consultancy based in Chennai, India. We help businesses make their brand, services and expertise easier for AI-assisted search systems such as ChatGPT, Gemini and Perplexity to discover, understand and accurately cite.",
   shortDescription:
     "Founder-led Generative Engine Optimization (GEO) consultancy in Chennai, India. GEO audits plus content, entity and technical optimization for AI-assisted search.",
   email: "harshan@lumencito.com",
@@ -19,7 +19,7 @@ export const site = {
     country: "India",
     countryCode: "IN",
   },
-  // How Lumen works with clients. Change here and every page, FAQ answer and
+  // How Lumencito works with clients. Change here and every page, FAQ answer and
   // structured-data areaServed follows.
   serviceArea:
     "Based in Chennai. Meets Chennai clients in person when useful and works remotely with businesses across India.",
@@ -554,7 +554,7 @@ export const insights: Insight[] = [
       "Headings that state the question improve the odds that the passage beneath them is selected.",
     ],
     evidence:
-      "This article is analysis, not a report of a controlled Lumen test. It is based on how retrieval-augmented generation is documented to work in the sources below and on published research into generative engine optimization. When Lumen publishes a documented test on this question, it will be linked from this page.",
+      "This article is analysis, not a report of a controlled Lumencito test. It is based on how retrieval-augmented generation is documented to work in the sources below and on published research into generative engine optimization. When Lumencito publishes a documented test on this question, it will be linked from this page.",
     sources: [
       {
         title: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
@@ -628,7 +628,7 @@ export const insights: Insight[] = [
       "Reconciling existing descriptions outperforms publishing additional ones.",
     ],
     evidence:
-      "This article is analysis, not a report of a controlled Lumen test. It is based on how retrieval-augmented generation is documented to work in the sources below and on published research into generative engine optimization. When Lumen publishes a documented test on this question, it will be linked from this page.",
+      "This article is analysis, not a report of a controlled Lumencito test. It is based on how retrieval-augmented generation is documented to work in the sources below and on published research into generative engine optimization. When Lumencito publishes a documented test on this question, it will be linked from this page.",
     sources: [
       {
         title: "General structured data guidelines",
@@ -697,7 +697,7 @@ export const insights: Insight[] = [
       "Descriptive headings and semantic HTML carry structural meaning that visual styling does not.",
     ],
     evidence:
-      "This article is analysis, not a report of a controlled Lumen test. It is based on how retrieval-augmented generation is documented to work in the sources below and on published research into generative engine optimization. When Lumen publishes a documented test on this question, it will be linked from this page.",
+      "This article is analysis, not a report of a controlled Lumencito test. It is based on how retrieval-augmented generation is documented to work in the sources below and on published research into generative engine optimization. When Lumencito publishes a documented test on this question, it will be linked from this page.",
     sources: [
       {
         title: "SEO Starter Guide",
@@ -731,7 +731,7 @@ export type ResultStudy = {
   title: string
   type: "GEO Experiment" | "Public Teardown"
   /**
-   * "illustrative": a worked example showing the method, not a test Lumen ran.
+   * "illustrative": a worked example showing the method, not a test Lumencito ran.
    * "documented": a real test; testPeriod, platforms and querySet must be set.
    */
   status: "illustrative" | "documented"
@@ -766,7 +766,7 @@ export const results: ResultStudy[] = [
     evidence:
       "In a real study: the same prompt set run before and after the change, on more than one date, across each platform checked, with screenshots or saved transcripts.",
     observedResult:
-      "Not applicable: this is an illustrative example of the method, not a test Lumen ran. It shows what would be checked and how the outcome would be reported.",
+      "Not applicable: this is an illustrative example of the method, not a test Lumencito ran. It shows what would be checked and how the outcome would be reported.",
     limitations:
       "Illustrative only. A real result would cover one page and one query set, and AI outputs vary by platform, date, location and model, so a single answer would not prove durable visibility.",
     lessons:
@@ -788,7 +788,7 @@ export const results: ResultStudy[] = [
     evidence:
       "In a real study: the same description prompts captured before and after the change, on more than one date, with a changelog of every edit made.",
     observedResult:
-      "Not applicable: this is an illustrative example of the method, not a test Lumen ran. It shows how such an experiment would be designed and reported.",
+      "Not applicable: this is an illustrative example of the method, not a test Lumencito ran. It shows how such an experiment would be designed and reported.",
     limitations:
       "Illustrative only. In a real experiment, platform changes and third-party sources would also affect the outcome, so an observed change could not be attributed to one edit without a careful test design.",
     lessons:
@@ -926,14 +926,14 @@ export const faqs: { question: string; answer: string }[] = [
       "GEO is the work of making a business easy for AI answer engines such as ChatGPT, Gemini and Perplexity to discover, understand, summarise and cite. It is not a rebrand of SEO: it targets the retrieval and citation layer those systems use to build an answer.",
   },
   {
-    question: "What is Lumen?",
+    question: "What is Lumencito?",
     answer:
-      "Lumen is a founder-led Generative Engine Optimization (GEO) consultancy based in Chennai, Tamil Nadu, India, founded by Harshan. It audits and improves how AI-assisted search systems such as ChatGPT, Gemini and Perplexity discover, understand and cite a business.",
+      "Lumencito is a founder-led Generative Engine Optimization (GEO) consultancy based in Chennai, Tamil Nadu, India, founded by Harshan. It audits and improves how AI-assisted search systems such as ChatGPT, Gemini and Perplexity discover, understand and cite a business.",
   },
   {
-    question: "Where is Lumen based, and who do you work with?",
+    question: "Where is Lumencito based, and who do you work with?",
     answer:
-      "Lumen is based in Chennai, India. It meets Chennai clients in person when useful and works remotely with businesses across India. The initial specialization is local and home-service businesses in Chennai, but Lumen also works with businesses in other industries.",
+      "Lumencito is based in Chennai, India. It meets Chennai clients in person when useful and works remotely with businesses across India. The initial specialization is local and home-service businesses in Chennai, but Lumencito also works with businesses in other industries.",
   },
   {
     question: "Which AI engines do you work with?",
