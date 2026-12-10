@@ -3,6 +3,13 @@ import type { Metadata, Viewport } from "next"
 import { Inter, Instrument_Serif } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { site } from "@/lib/site"
+import {
+  JsonLd,
+  founderSchema,
+  graph,
+  organizationSchema,
+  websiteSchema,
+} from "@/lib/schema"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { GlowField } from "@/components/glow-field"
@@ -26,10 +33,10 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),
   title: {
-    default: `${site.name} — Generative Engine Optimization Agency`,
-    template: `%s — ${site.name}`,
+    default: `${site.name} | Generative Engine Optimization (GEO) Agency in Chennai`,
+    template: `%s | ${site.name}`,
   },
-  description: site.description,
+  description: site.shortDescription,
   applicationName: site.name,
   alternates: { canonical: "/" },
   // Favicons generated from the Lumen logo — sources in public/brand/.
@@ -45,14 +52,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} — Generative Engine Optimization Agency`,
-    description: site.description,
-    url: site.domain,
+    locale: "en_IN",
+    title: `${site.name} | Generative Engine Optimization (GEO) Agency in Chennai`,
+    description: site.shortDescription,
+    url: "/",
+    images: [{ url: "/brand/icon-512.png", width: 512, height: 512, alt: `${site.name} logo` }],
   },
   twitter: {
-    card: "summary_large_image",
-    title: `${site.name} — Generative Engine Optimization Agency`,
-    description: site.description,
+    card: "summary",
+    title: `${site.name} | Generative Engine Optimization (GEO) Agency in Chennai`,
+    description: site.shortDescription,
+    images: ["/brand/icon-512.png"],
   },
   robots: { index: true, follow: true },
 }
@@ -67,34 +77,12 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const orgJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: site.name,
-    description: site.description,
-    url: site.domain,
-    email: site.email,
-    founder: { "@type": "Person", name: site.founder },
-  }
-  const siteJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: site.name,
-    url: site.domain,
-    description: site.description,
-  }
-
   return (
     <html lang="en" className={`${inter.variable} ${instrumentSerif.variable}`}>
       <body className="font-sans antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
-        />
+        {/* Site-wide entities, defined once with stable @ids that every
+            page-level JSON-LD block references. */}
+        <JsonLd data={graph(organizationSchema, websiteSchema, founderSchema)} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"

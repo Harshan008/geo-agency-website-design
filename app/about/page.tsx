@@ -7,60 +7,59 @@ import { KnowledgeGraph } from "@/components/knowledge-graph"
 import { CtaBand } from "@/components/cta-band"
 import { StoryScroll } from "@/components/story-scroll"
 import { founder, services, methodology, site } from "@/lib/site"
+import { JsonLd, graph, ids, webPageSchema } from "@/lib/schema"
 
 export const metadata: Metadata = {
-  title: "About",
-  description: `${site.name} is a founder-led Generative Engine Optimization agency. ${site.founder} leads every engagement, covering how AI search and answer systems discover, understand and cite a business.`,
+  title: `About ${site.name} and Founder ${site.founder}`,
+  description: `${site.name} is a founder-led Generative Engine Optimization (GEO) consultancy based in Chennai, India. ${site.founder}, ${site.founderRole}, leads every engagement.`,
   alternates: { canonical: "/about" },
   openGraph: {
     type: "profile",
     title: `About — ${site.name}`,
-    description: `${site.name} is a founder-led Generative Engine Optimization agency led by ${site.founder}.`,
+    description: `${site.name} is a founder-led GEO consultancy in Chennai, India, led by ${site.founder}.`,
     url: "/about",
   },
 }
 
 const entityFacts = [
   { label: "Organization", value: site.name },
-  { label: "Category", value: "Generative Engine Optimization agency" },
+  { label: "Category", value: "Generative Engine Optimization (GEO) consultancy" },
   { label: "Founder", value: site.founder },
   { label: "Role", value: site.founderRole },
-  { label: "Location", value: founder.location },
+  { label: "Based in", value: founder.location },
+  { label: "Works with", value: "Chennai in person; across India remotely" },
+  { label: "Initial focus", value: site.initialFocus },
   { label: "Contact", value: site.email },
 ]
 
 export default function AboutPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    mainEntity: {
-      "@type": "Person",
-      name: site.founder,
-      jobTitle: site.founderRole,
-      worksFor: {
-        "@type": "Organization",
-        name: site.name,
-        url: site.domain,
-        description: site.description,
+  // The Organization and founder Person are defined once in the root layout;
+  // this page points at them by @id rather than redefining them.
+  const jsonLd = graph(
+    webPageSchema({
+      path: "/about",
+      type: "AboutPage",
+      name: `About ${site.name}`,
+      description: site.description,
+      extra: {
+        about: { "@id": ids.organization },
+        mainEntity: { "@id": ids.organization },
+        mentions: { "@id": ids.founder },
       },
-      knowsAbout: founder.expertise,
-      url: `${site.domain}/about`,
-    },
-  }
+    }),
+  )
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
 
       <PageHeader
         eyebrow="About"
         title={
           <>
             {site.name} is a founder-led{" "}
-            <span className="font-serif italic text-primary">GEO</span> agency
+            <span className="font-serif italic text-primary">GEO</span>{" "}
+            consultancy in Chennai
           </>
         }
         description={site.description}

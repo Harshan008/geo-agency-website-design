@@ -10,10 +10,16 @@ export function SourceList({ sources }: { sources: Source[] }) {
           </span>
           <div className="flex flex-col gap-0.5">
             <cite className="text-sm font-medium not-italic">
-              {source.title}
+              <a
+                href={source.url}
+                rel="noopener noreferrer"
+                className="hover:text-primary hover:underline"
+              >
+                {source.title}
+              </a>
             </cite>
             <span className="text-xs text-muted-foreground">
-              {source.publisher} — {source.url}
+              {source.publisher}
             </span>
           </div>
         </li>

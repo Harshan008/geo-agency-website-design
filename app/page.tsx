@@ -17,6 +17,9 @@ import { ResultCard } from "@/components/result-card"
 import { CtaLink } from "@/components/cta-link"
 import { CtaBand } from "@/components/cta-band"
 import { ClientProof } from "@/components/client-proof"
+import { StartingPoints } from "@/components/home/starting-points"
+import { Measurement } from "@/components/home/measurement"
+import { Faq } from "@/components/home/faq"
 import {
   services,
   insights,
@@ -24,10 +27,14 @@ import {
   methodology,
   site,
 } from "@/lib/site"
+import { JsonLd, graph, ids, webPageSchema } from "@/lib/schema"
 
 export const metadata: Metadata = {
-  title: "Generative Engine Optimization Agency",
-  description: site.description,
+  title: {
+    absolute: `${site.name} | Generative Engine Optimization (GEO) Agency in Chennai`,
+  },
+  description:
+    "Lumen helps businesses improve how their brand and services are discovered and understood in AI-assisted search. GEO audits, content, entity and technical optimization, based in Chennai, India.",
   alternates: { canonical: "/" },
 }
 
@@ -35,28 +42,38 @@ const pillars = [
   {
     icon: Brain,
     title: "AI Citation Engine",
-    body: "Track how ChatGPT, Gemini and Perplexity surface, cite and attribute your brand across thousands of generative queries.",
+    body: "Check how ChatGPT, Gemini and Perplexity mention, describe and cite your brand across an agreed set of the questions your customers actually ask.",
   },
   {
     icon: Database,
     title: "Entity Graph Mapping",
-    body: "Reverse-engineer the knowledge graph engines build of you — gaps, conflicts and missing relationships across the web.",
+    body: "Map how your business is described across the web — gaps, conflicting details and missing relationships that make you harder to identify.",
   },
   {
     icon: Compass,
     title: "Retrieval Visibility",
-    body: "See which pages get pulled into AI overviews, what passages are quoted, and which competitors take the answer slot.",
+    body: "See which of your pages are cited, which passages are quoted, and which competitors are mentioned for the same questions.",
   },
   {
     icon: Sparkles,
     title: "Action Playbooks",
-    body: "Every engagement ships with a prioritized roadmap — content rewrites, schema patches and authority signals scored by impact.",
+    body: "Every engagement ends with a prioritized roadmap — content rewrites, structured-data fixes and trust signals, ordered by expected impact.",
   },
 ]
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd
+        data={graph(
+          webPageSchema({
+            path: "/",
+            name: `${site.name} | Generative Engine Optimization (GEO) Agency in Chennai`,
+            description: site.description,
+            extra: { about: { "@id": ids.organization } },
+          }),
+        )}
+      />
       <Hero />
 
       {/* The shift — presented as a numbered citation ledger */}
@@ -66,12 +83,12 @@ export default function HomePage() {
             eyebrow="The shift"
             title={
               <>
-                The click is disappearing. The{" "}
+                Search now has an answer layer. The{" "}
                 <span className="font-serif italic text-primary">citation</span>{" "}
-                is the new front page.
+                is part of the front page.
               </>
             }
-            description="Buyers get their answer inside ChatGPT, Gemini and Perplexity without ever clicking a result. If those systems can't read, understand and cite you, you're absent from the decision — no matter how you rank."
+            description="More people now ask ChatGPT, Gemini and Perplexity to explain and compare options, alongside classic search. If those systems can't read, understand and cite you, you can be missing from that part of the decision — however well you rank."
           />
         </div>
 
@@ -100,14 +117,17 @@ export default function HomePage() {
         </ol>
       </ScrollReveal>
 
+      {/* Symptom → service routing */}
+      <StartingPoints />
+
       {/* Strategy call pitch */}
       <section className="border-y border-border/60 bg-card/20">
         <ScrollReveal className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
           <div className="mx-auto max-w-3xl text-center">
             <SectionHeading
               eyebrow="Your traction"
-              title="Book a call to turn citation problems into measurable wins"
-              description="If AI systems can't read, understand or cite you, you're absent from the answer. We start with your problem, not a template. One conversation shapes a roadmap."
+              title="Book a call to turn citation problems into a measured plan"
+              description="We start with your problem, not a template. One conversation tells us which queries matter, what to measure first, and whether an audit is the right next step."
             />
             <CtaLink href="/contact" size="lg" className="w-fit mx-auto mt-8">
               Book a Strategy Call
@@ -121,7 +141,7 @@ export default function HomePage() {
         <SectionHeading
           eyebrow="Methodology"
           title="A repeatable system, not a one-off checklist"
-          description="Six phases that take you from an unknown starting point to measured, compounding AI visibility."
+          description="Six phases that take you from an unknown starting point to AI visibility you can measure against a baseline."
         />
         <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {methodology.map((phase) => (
@@ -153,6 +173,9 @@ export default function HomePage() {
         </div>
       </ScrollReveal>
 
+      {/* What counts as a result */}
+      <Measurement />
+
       {/* Services */}
       <section className="border-t border-border/60 bg-card/20">
         <ScrollReveal className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
@@ -160,7 +183,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Services"
               title="Scoped engagements for each part of GEO"
-              description="Start with an audit, then take on the specific work that moves your citation share."
+              description="Start with an audit, then take on the specific work your baseline shows is needed."
             />
             <CtaLink href="/services" variant="secondary" withArrow>
               View all services
@@ -180,7 +203,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Evidence"
             title="Experiments and teardowns, not vanity metrics"
-            description="We publish how we test, what we changed, and the observed result — including the limitations."
+            description="How we document GEO work: what was tested, what changed, what was observed and what it does not prove. The two studies below are labelled illustrative examples of the method; documented Lumen experiments will be published here as they complete."
           />
           <CtaLink href="/results" variant="secondary" withArrow>
             See all results
@@ -244,6 +267,9 @@ export default function HomePage() {
           ))}
         </div>
       </ScrollReveal>
+
+      {/* Objection handling — also FAQPage structured data */}
+      <Faq />
 
       <CtaBand />
     </>

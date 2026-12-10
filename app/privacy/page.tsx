@@ -50,7 +50,7 @@ const sections = [
     heading: "Who we share it with",
     body: [
       "We do not sell, rent or trade your information.",
-      "We use service providers to operate the site and communicate with you — hosting and analytics (Vercel) and [EMAIL PROVIDER]. These providers process information on our instructions only.",
+      "We use service providers to operate the site and communicate with you — hosting (Cloudflare), analytics (Vercel Web Analytics) and email delivery (Resend). These providers process information on our instructions only.",
       "We disclose information where we are legally required to do so.",
     ],
   },

@@ -31,13 +31,14 @@ export default function InsightsPage() {
     description:
       "Research and practical writing on Generative Engine Optimization.",
     url: `${site.domain}/insights`,
+    publisher: { "@id": `${site.domain}/#organization` },
     blogPost: insights.map((insight) => ({
       "@type": "BlogPosting",
       headline: insight.title,
       description: insight.thesis,
       datePublished: insight.published,
       dateModified: insight.updated,
-      author: { "@type": "Person", name: insight.author },
+      author: { "@id": `${site.domain}/about#founder` },
       url: `${site.domain}/insights/${insight.slug}`,
     })),
   }

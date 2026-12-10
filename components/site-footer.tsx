@@ -7,6 +7,7 @@ const columns = [
     title: "Company",
     links: [
       { label: "About", href: "/about" },
+      { label: "GEO in Chennai", href: "/geo-agency-chennai" },
       { label: "Methodology", href: "/methodology" },
       { label: "Results", href: "/results" },
       { label: "Contact", href: "/contact" },
@@ -14,7 +15,7 @@ const columns = [
   },
   {
     title: "Services",
-    links: services.slice(0, 5).map((s) => ({
+    links: services.map((s) => ({
       label: s.name,
       href: `/services/${s.slug}`,
     })),
@@ -24,6 +25,7 @@ const columns = [
     links: [
       { label: "Insights", href: "/insights" },
       { label: "Glossary", href: "/glossary" },
+      { label: "For home services", href: "/industries/home-services" },
     ],
   },
   {
@@ -48,8 +50,9 @@ export function SiteFooter() {
               {site.name}
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-              {site.tagline}. We improve how AI search and answer systems
-              discover, understand and cite your business.
+              {site.tagline} consultancy based in Chennai, India. We improve
+              how AI search and answer systems discover, understand and cite
+              your business.
             </p>
             <a
               href={`mailto:${site.email}`}

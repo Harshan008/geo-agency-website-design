@@ -7,6 +7,7 @@ import { CtaBand } from "@/components/cta-band"
 import { CtaLink } from "@/components/cta-link"
 import { Badge } from "@/components/badge"
 import { results, site } from "@/lib/site"
+import { JsonLd, absoluteUrl, graph, ids, webPageSchema } from "@/lib/schema"
 
 export function generateStaticParams() {
   return results.map((study) => ({ slug: study.slug }))
@@ -54,25 +55,30 @@ export default async function ResultDetailPage({
     { heading: "Lessons", body: study.lessons },
   ]
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: study.title,
-    description: study.problem,
-    author: { "@type": "Person", name: site.founder },
-    publisher: { "@type": "Organization", name: site.name },
-    url: `${site.domain}/results/${study.slug}`,
-  }
+  const path = `/results/${study.slug}`
+  const illustrative = study.status === "illustrative"
+  const jsonLd = graph(
+    webPageSchema({ path, name: study.title, description: study.problem }),
+    {
+      "@type": "Article",
+      "@id": `${absoluteUrl(path)}#article`,
+      headline: study.title,
+      description: illustrative
+        ? `Illustrative example (not a real test or client result). ${study.problem}`
+        : study.problem,
+      author: { "@id": ids.founder },
+      publisher: { "@id": ids.organization },
+      mainEntityOfPage: { "@id": `${absoluteUrl(path)}#webpage` },
+      url: absoluteUrl(path),
+    },
+  )
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
 
       <PageHeader
-        eyebrow={study.type}
+        eyebrow={illustrative ? `${study.type} · Illustrative example` : study.type}
         title={study.title}
         description={study.problem}
         crumbs={[
@@ -101,9 +107,50 @@ export default async function ResultDetailPage({
             <dt className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
               Subject
             </dt>
-            <dd className="text-sm font-medium">[CASE STUDY SUBJECT]</dd>
+            <dd className="text-sm font-medium">{study.subject}</dd>
           </div>
+          {!illustrative && (
+            <>
+              <div className="flex flex-col gap-1">
+                <dt className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                  Test period
+                </dt>
+                <dd className="text-sm font-medium">{study.testPeriod}</dd>
+              </div>
+              <div className="flex flex-col gap-1">
+                <dt className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                  Platforms
+                </dt>
+                <dd className="text-sm font-medium">{study.platforms?.join(", ")}</dd>
+              </div>
+            </>
+          )}
         </dl>
+
+        {illustrative && (
+          <p
+            role="note"
+            className="mt-8 rounded-2xl border border-primary/40 bg-primary/10 p-5 text-sm leading-relaxed text-foreground/90"
+          >
+            <strong className="text-primary">Illustrative example.</strong>{" "}
+            This page shows how {site.name} designs and reports a study. It is
+            not a test {site.name} ran, not a client engagement and not an
+            observed result. The subject is hypothetical.
+          </p>
+        )}
+
+        {!illustrative && study.querySet && (
+          <section className="mt-8 flex flex-col gap-3">
+            <h2 className="text-sm uppercase tracking-[0.14em] text-primary/70">
+              Query set
+            </h2>
+            <ul className="list-disc pl-5 text-foreground/90">
+              {study.querySet.map((q) => (
+                <li key={q}>{q}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <div className="mt-12 flex flex-col gap-11">
           {sections.map((section) => (

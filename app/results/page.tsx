@@ -8,12 +8,12 @@ import { results, site } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Results",
   description:
-    "Documented GEO experiments and public teardowns. Each one states the problem, the diagnosis, the intervention, the evidence, the observed result and the limitations.",
+    "How Lumen documents GEO experiments and teardowns: problem, diagnosis, intervention, evidence, observed result and limitations. Current entries are labelled illustrative examples.",
   alternates: { canonical: "/results" },
   openGraph: {
     title: `Results — ${site.name}`,
     description:
-      "Documented GEO experiments and public teardowns, including their limitations.",
+      "How Lumen documents GEO experiments and teardowns, including their limitations.",
     url: "/results",
   },
 }
@@ -34,16 +34,20 @@ export default function ResultsPage() {
       />
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-        <Callout title="Why there are no client case studies here yet">
-          {site.name} publishes only work it can document and evidence. Client
-          engagements are covered by confidentiality until a client agrees to
-          publication. In the meantime, the studies below are GEO experiments
-          and public teardowns run on our own initiative, with the full method
-          shown.
+        <Callout title="What is on this page today">
+          {site.name} publishes only work it can document and evidence. There
+          are no client case studies here yet: a client study is published only
+          with the client&apos;s permission. The two entries below are{" "}
+          <strong>illustrative examples</strong> — they show how a teardown and
+          an experiment are designed and reported, and they are not tests{" "}
+          {site.name} ran or results it observed. Planned documented
+          experiments, starting with {site.name}&apos;s own website and a
+          Chennai home-service category, will be published here with dates,
+          prompts, platforms and limitations.
         </Callout>
 
         <h2 className="mt-14 text-xl font-semibold tracking-tight sm:text-2xl">
-          Published studies
+          Example studies
         </h2>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {results.map((study) => (
@@ -58,7 +62,7 @@ export default function ResultsPage() {
             How each study is structured
           </h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-            The same nine fields appear in every study so results can be
+            The same fields appear in every study so results can be
             compared against each other rather than read as isolated stories.
           </p>
           <dl className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -71,7 +75,8 @@ export default function ResultsPage() {
               ["Observed result", "What changed, stated without extrapolation."],
               ["Limitations", "What the result does not prove."],
               ["Lessons", "What generalizes beyond this case."],
-              ["Type", "Whether it is an experiment or a public teardown."],
+              ["Type", "Client case study, experiment, public teardown or illustrative example."],
+              ["Test record", "Dates, platforms, exact prompts and captures for real tests."],
             ].map(([term, description]) => (
               <div key={term} className="flex flex-col gap-1">
                 <dt className="text-sm font-medium text-primary">{term}</dt>

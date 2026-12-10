@@ -1,13 +1,37 @@
 export const site = {
   name: "Lumen",
   shortName: "Lumen",
-  domain: "https://example.com",
+  // Canonical origin. Every canonical tag, sitemap URL, Open Graph URL and
+  // JSON-LD @id is built from this one value. www is the host production
+  // serves with a valid certificate and the host the site links to.
+  domain: "https://www.lumencito.com",
   tagline: "Generative Engine Optimization",
   description:
-    "A founder-led Generative Engine Optimization (GEO) agency. We audit and improve how AI search and answer systems discover, understand, mention, summarize and cite your business.",
+    "Lumen is a founder-led Generative Engine Optimization (GEO) consultancy based in Chennai, India. We help businesses make their brand, services and expertise easier for AI-assisted search systems such as ChatGPT, Gemini and Perplexity to discover, understand and accurately cite.",
+  shortDescription:
+    "Founder-led Generative Engine Optimization (GEO) consultancy in Chennai, India. GEO audits plus content, entity and technical optimization for AI-assisted search.",
   email: "harshan@lumencito.com",
   founder: "Harshan",
   founderRole: "Founder & Principal GEO Strategist",
+  location: {
+    city: "Chennai",
+    region: "Tamil Nadu",
+    country: "India",
+    countryCode: "IN",
+  },
+  // How Lumen works with clients. Change here and every page, FAQ answer and
+  // structured-data areaServed follows.
+  serviceArea:
+    "Based in Chennai. Meets Chennai clients in person when useful and works remotely with businesses across India.",
+  initialFocus: "Local and home-service businesses in Chennai",
+}
+
+// Dates content was last materially changed. Used for sitemap <lastmod> so it
+// does not claim every page changed on every build. Update the matching entry
+// when you change a page's content.
+export const contentDates = {
+  launch: "2026-10-30",
+  geoRevision: "2026-12-10",
 }
 
 export const primaryCta = { label: "Book a Strategy Call", href: "/contact" }
@@ -29,6 +53,12 @@ export type Service = {
   problem: string
   whatWeDo: string[]
   deliverable: string
+  /** What is tracked to judge the work. */
+  measured: string[]
+  /** What this engagement does not include. */
+  outOfScope: string[]
+  /** How to begin. */
+  start: string
 }
 
 export const services: Service[] = [
@@ -47,22 +77,47 @@ export const services: Service[] = [
       "Score readiness across signals and prioritize gaps",
     ],
     deliverable: "A scored audit report with a prioritized remediation roadmap.",
+    measured: [
+      "Whether your brand is mentioned for an agreed set of branded and unbranded queries",
+      "Which URLs, if any, are cited or linked when you are mentioned",
+      "How accurately each engine describes your business, services and location",
+      "Readiness scores for crawlability, structure, entity clarity, structured data and answer readiness",
+    ],
+    outOfScope: [
+      "Implementing the fixes (that is the optimization work, scoped separately)",
+      "Paid advertising, social media management or link buying",
+      "Access to logged-in areas, private systems or analytics accounts",
+    ],
+    start:
+      "Book a strategy call. We agree the query set and competitors to check, then run the baseline and deliver the report.",
   },
   {
     slug: "ai-visibility-optimization",
     name: "AI Visibility Optimization",
     summary:
       "Ongoing work to increase how often and how accurately AI systems surface your brand.",
-    whoNeedsIt: "Brands losing answer-slot share to competitors.",
+    whoNeedsIt: "Businesses whose competitors are mentioned in AI answers for questions they should be part of.",
     problem:
       "Competitors are being cited in AI answers for queries you should own.",
     whatWeDo: [
       "Prioritize high-intent generative queries",
       "Close content and structure gaps that block citation",
       "Strengthen the signals engines use to attribute answers",
-      "Track share of citation over time",
+      "Re-run the same query set on a schedule to see what changed",
     ],
-    deliverable: "A measurable increase in accurate brand citations, tracked over time.",
+    deliverable:
+      "An optimization roadmap and recurring measurement of accurate brand mentions and citations across the agreed query set.",
+    measured: [
+      "Mention and citation rate across the agreed query set, compared with the baseline",
+      "Which competitors are mentioned or cited for the same queries",
+      "Accuracy of how your brand and services are described",
+    ],
+    outOfScope: [
+      "A guarantee of being mentioned, cited or recommended by any AI platform",
+      "Fake reviews, paid placements or manufactured third-party mentions",
+    ],
+    start:
+      "Usually follows a GEO Audit, so the work starts from a measured baseline rather than assumptions.",
   },
   {
     slug: "answer-content-optimization",
@@ -76,9 +131,19 @@ export const services: Service[] = [
       "Rewrite passages into directly quotable, self-contained answers",
       "Add explicit definitions, entities and relationships",
       "Align headings with the questions buyers actually ask",
-      "Instrument which passages get retrieved",
+      "Check which passages are cited for each target question",
     ],
     deliverable: "Answer-ready content pages mapped to target questions.",
+    measured: [
+      "Whether each target question has a clear, self-contained answer on your site",
+      "Whether the rewritten pages are mentioned or cited for their target questions in repeated checks",
+    ],
+    outOfScope: [
+      "Mass-produced articles or keyword-stuffed FAQ pages",
+      "Claims about your business that you cannot substantiate",
+    ],
+    start:
+      "Share the pages and questions that matter most; we map questions to pages and rewrite the highest-value passages first.",
   },
   {
     slug: "entity-optimization",
@@ -95,6 +160,16 @@ export const services: Service[] = [
       "Reinforce relationships between entities",
     ],
     deliverable: "A consistent, machine-verifiable entity profile across the web.",
+    measured: [
+      "How consistently your name, category, founder, location and services are described across sources you control",
+      "Whether AI answers describe your business accurately in repeated checks",
+    ],
+    outOfScope: [
+      "Editing sources you do not control (we document them and recommend next steps)",
+      "Creating fake profiles, listings or addresses",
+    ],
+    start:
+      "We inventory every public description of your business, then agree one canonical description before changing anything.",
   },
   {
     slug: "technical-geo",
@@ -111,6 +186,17 @@ export const services: Service[] = [
       "Validate that key content is machine-readable",
     ],
     deliverable: "A technically accessible, well-structured site engines can parse.",
+    measured: [
+      "HTTP status, robots.txt, sitemap and canonical consistency for public pages",
+      "Whether main page text is present in the initial HTML response",
+      "Validity of structured data against visible content",
+    ],
+    outOfScope: [
+      "Disabling security controls, firewalls or bot protection to admit crawlers",
+      "Migrating your site to a new framework or platform",
+    ],
+    start:
+      "Give us read access to the public site (and the repository if you want us to implement); we report issues before changing anything.",
   },
   {
     slug: "ai-visibility-monitoring",
@@ -121,12 +207,23 @@ export const services: Service[] = [
     problem:
       "AI answers change constantly and you have no ongoing signal.",
     whatWeDo: [
-      "Track citations and mentions across generative engines",
-      "Alert on shifts in answer-slot ownership",
+      "Re-run an agreed prompt set across ChatGPT, Gemini and Perplexity on a fixed schedule",
+      "Flag changes in who is mentioned or cited for each priority query",
       "Report share of citation against competitors",
       "Feed findings back into the optimization roadmap",
     ],
-    deliverable: "A recurring visibility report with trends and alerts.",
+    deliverable: "A recurring visibility report with trends and notable changes.",
+    measured: [
+      "Mentions and citations for the same prompt set, repeated on a fixed schedule",
+      "Branded and unbranded queries reported separately",
+      "Missing mentions and negative results, reported as plainly as positive ones",
+    ],
+    outOfScope: [
+      "Real-time monitoring of every possible query",
+      "Explaining every change in AI output (platforms change without notice)",
+    ],
+    start:
+      "Starts from an audit baseline so every report compares like with like.",
   },
 ]
 
@@ -166,7 +263,7 @@ export const methodology: Phase[] = [
   {
     step: "04",
     name: "Optimize",
-    question: "What changes make you citable?",
+    question: "What changes make you easier to cite?",
     description:
       "We implement content, entity and technical changes engines can read and attribute.",
     outputs: ["Answer-ready content", "Structured data", "Entity corrections"],
@@ -182,7 +279,7 @@ export const methodology: Phase[] = [
   {
     step: "06",
     name: "Iterate",
-    question: "What compounds the result?",
+    question: "What should the next cycle focus on?",
     description:
       "We feed measurement back into the roadmap and repeat where the return is highest.",
     outputs: ["Updated roadmap", "Next-cycle priorities"],
@@ -233,7 +330,7 @@ export const glossary: GlossaryTerm[] = [
     definition:
       "The practice of improving how AI-powered search and answer systems discover, understand, mention, summarize and cite a business.",
     whyItMatters:
-      "AI answers increasingly replace lists of blue links, so citation inside answers drives discovery.",
+      "AI-assisted search is an additional place where people discover and compare businesses, so being accurately mentioned and cited there matters alongside classic search.",
     example:
       "Restructuring a pricing page so an assistant can quote your model correctly.",
     misunderstanding:
@@ -404,6 +501,8 @@ export type Insight = {
   sources: Source[]
   implications: string[]
   conclusion: string
+  /** The service page most relevant to this article, linked from it. */
+  relatedService: string
 }
 
 export const insights: Insight[] = [
@@ -414,8 +513,8 @@ export const insights: Insight[] = [
       "Generative engines cite sources that are retrievable, self-contained and unambiguous — not simply the highest-ranking pages.",
     category: "AI Search",
     author: site.founder,
-    published: "2026-01-14",
-    updated: "2026-02-02",
+    published: "2026-10-30",
+    updated: "2026-12-10",
     readingTime: "8 min",
     sections: [
       {
@@ -455,10 +554,23 @@ export const insights: Insight[] = [
       "Headings that state the question improve the odds that the passage beneath them is selected.",
     ],
     evidence:
-      "The positions above are drawn from repeated retrieval and citation tests we run against public pages across generative engines, and from the structural patterns shared by the passages those engines return. Test protocol and captured results: [EVIDENCE].",
+      "This article is analysis, not a report of a controlled Lumen test. It is based on how retrieval-augmented generation is documented to work in the sources below and on published research into generative engine optimization. When Lumen publishes a documented test on this question, it will be linked from this page.",
     sources: [
-      { title: "[SOURCE TITLE]", publisher: "[PUBLISHER]", url: "[URL]" },
-      { title: "[SOURCE TITLE]", publisher: "[PUBLISHER]", url: "[URL]" },
+      {
+        title: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        publisher: "Lewis et al., arXiv",
+        url: "https://arxiv.org/abs/2005.11401",
+      },
+      {
+        title: "GEO: Generative Engine Optimization",
+        publisher: "Aggarwal et al., arXiv",
+        url: "https://arxiv.org/abs/2311.09735",
+      },
+      {
+        title: "Overview of OpenAI Crawlers",
+        publisher: "OpenAI",
+        url: "https://developers.openai.com/api/docs/bots",
+      },
     ],
     implications: [
       "Audit content by question, not by page — find questions with no self-contained answer anywhere on the site.",
@@ -467,6 +579,7 @@ export const insights: Insight[] = [
     ],
     conclusion:
       "Being findable and being quotable are different problems. Ranking work makes you available to the retrieval step. Passage-level work decides whether you are what gets used.",
+    relatedService: "answer-content-optimization",
   },
   {
     slug: "entity-clarity-and-brand-confusion",
@@ -475,8 +588,8 @@ export const insights: Insight[] = [
       "When your company exists as several conflicting profiles, engines describe you inconsistently and cite you less.",
     category: "Entity Optimization",
     author: site.founder,
-    published: "2026-02-10",
-    updated: "2026-02-10",
+    published: "2026-10-30",
+    updated: "2026-12-10",
     readingTime: "6 min",
     sections: [
       {
@@ -515,9 +628,18 @@ export const insights: Insight[] = [
       "Reconciling existing descriptions outperforms publishing additional ones.",
     ],
     evidence:
-      "Based on entity reconciliation work and before-and-after description capture across generative engines. See the related experiment for one documented instance. Full protocol and captures: [EVIDENCE].",
+      "This article is analysis, not a report of a controlled Lumen test. It is based on how retrieval-augmented generation is documented to work in the sources below and on published research into generative engine optimization. When Lumen publishes a documented test on this question, it will be linked from this page.",
     sources: [
-      { title: "[SOURCE TITLE]", publisher: "[PUBLISHER]", url: "[URL]" },
+      {
+        title: "General structured data guidelines",
+        publisher: "Google Search Central",
+        url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
+      },
+      {
+        title: "Organization (schema type)",
+        publisher: "Schema.org",
+        url: "https://schema.org/Organization",
+      },
     ],
     implications: [
       "Inventory every public description of your company before writing a new one.",
@@ -526,6 +648,7 @@ export const insights: Insight[] = [
     ],
     conclusion:
       "Engines describe confidently what they can identify confidently. Entity work is less about adding information than about removing the contradictions that make identification uncertain.",
+    relatedService: "entity-optimization",
   },
   {
     slug: "answer-ready-content-structure",
@@ -534,8 +657,8 @@ export const insights: Insight[] = [
       "Answer-ready content states the answer first, stands alone without context, and names its entities explicitly.",
     category: "Content",
     author: site.founder,
-    published: "2026-03-03",
-    updated: "2026-03-03",
+    published: "2026-10-30",
+    updated: "2026-12-10",
     readingTime: "7 min",
     sections: [
       {
@@ -574,9 +697,23 @@ export const insights: Insight[] = [
       "Descriptive headings and semantic HTML carry structural meaning that visual styling does not.",
     ],
     evidence:
-      "Derived from passage rewrites tested through retrieval before and after the change. One documented instance is published as a public teardown. Full protocol and captures: [EVIDENCE].",
+      "This article is analysis, not a report of a controlled Lumen test. It is based on how retrieval-augmented generation is documented to work in the sources below and on published research into generative engine optimization. When Lumen publishes a documented test on this question, it will be linked from this page.",
     sources: [
-      { title: "[SOURCE TITLE]", publisher: "[PUBLISHER]", url: "[URL]" },
+      {
+        title: "SEO Starter Guide",
+        publisher: "Google Search Central",
+        url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      },
+      {
+        title: "Understand JavaScript SEO basics",
+        publisher: "Google Search Central",
+        url: "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics",
+      },
+      {
+        title: "GEO: Generative Engine Optimization",
+        publisher: "Aggarwal et al., arXiv",
+        url: "https://arxiv.org/abs/2311.09735",
+      },
     ],
     implications: [
       "Restructure existing high-value pages before commissioning new content.",
@@ -585,6 +722,7 @@ export const insights: Insight[] = [
     ],
     conclusion:
       "Answer-ready content is not shorter content or simpler content. It is content organized so that any single part of it can be removed, read and understood on its own.",
+    relatedService: "answer-content-optimization",
   },
 ]
 
@@ -592,6 +730,15 @@ export type ResultStudy = {
   slug: string
   title: string
   type: "GEO Experiment" | "Public Teardown"
+  /**
+   * "illustrative": a worked example showing the method, not a test Lumen ran.
+   * "documented": a real test; testPeriod, platforms and querySet must be set.
+   */
+  status: "illustrative" | "documented"
+  testPeriod?: string
+  platforms?: string[]
+  querySet?: string[]
+  subject: string
   industry: string
   problem: string
   diagnosis: string
@@ -607,19 +754,21 @@ export const results: ResultStudy[] = [
     slug: "definition-passage-teardown",
     title: "Public Teardown: Why a Category Page Is Never Quoted",
     type: "Public Teardown",
+    status: "illustrative",
+    subject: "A hypothetical B2B software company (not a real business)",
     industry: "B2B SaaS",
     problem:
-      "A well-ranked category page was never quoted in AI overviews for its core term.",
+      "Scenario: a category page ranks well in classic search but is not quoted in AI answers for its core term.",
     diagnosis:
-      "The definition was split across marketing copy and required page context to make sense.",
+      "The definition is split across marketing copy and only makes sense with the surrounding page as context.",
     intervention:
-      "We rewrote a single self-contained definition passage with explicit entities.",
+      "Rewrite one self-contained definition passage that names its entities explicitly, under a heading that states the question.",
     evidence:
-      "Retrieval tests before and after across three generative engines.",
+      "In a real study: the same prompt set run before and after the change, on more than one date, across each platform checked, with screenshots or saved transcripts.",
     observedResult:
-      "The rewritten passage was retrieved for the target question in repeated tests.",
+      "Not applicable: this is an illustrative example of the method, not a test Lumen ran. It shows what would be checked and how the outcome would be reported.",
     limitations:
-      "A single public page; results are illustrative, not a guaranteed outcome.",
+      "Illustrative only. A real result would cover one page and one query set, and AI outputs vary by platform, date, location and model, so a single answer would not prove durable visibility.",
     lessons:
       "Quotability depends on self-contained passages, not overall page authority.",
   },
@@ -627,19 +776,21 @@ export const results: ResultStudy[] = [
     slug: "entity-reconciliation-experiment",
     title: "GEO Experiment: Reconciling a Conflicting Entity Profile",
     type: "GEO Experiment",
+    status: "illustrative",
+    subject: "A hypothetical professional-services firm (not a real business)",
     industry: "Professional Services",
     problem:
-      "An assistant described a firm with details belonging to a similarly named company.",
+      "Scenario: an AI assistant describes a firm using details that belong to a similarly named company.",
     diagnosis:
-      "Conflicting descriptions across public sources produced an ambiguous entity.",
+      "Conflicting descriptions across public sources leave the firm's identity ambiguous.",
     intervention:
-      "We aligned canonical descriptions and structured data across controlled sources.",
+      "Align one canonical description, and structured data that matches it, across every source the firm controls.",
     evidence:
-      "Prompted descriptions captured before and after the change.",
+      "In a real study: the same description prompts captured before and after the change, on more than one date, with a changelog of every edit made.",
     observedResult:
-      "Descriptions became more consistent with the corrected canonical profile.",
+      "Not applicable: this is an illustrative example of the method, not a test Lumen ran. It shows how such an experiment would be designed and reported.",
     limitations:
-      "Controlled experiment; engine behavior varies and is not fully attributable.",
+      "Illustrative only. In a real experiment, platform changes and third-party sources would also affect the outcome, so an observed change could not be attributed to one edit without a careful test design.",
     lessons:
       "Consistency across sources reduces misattribution more than volume of content.",
   },
@@ -648,10 +799,11 @@ export const results: ResultStudy[] = [
 export const founder = {
   name: site.founder,
   role: site.founderRole,
-  location: "India",
+  location: "Chennai, Tamil Nadu, India",
   bio: [
     `${site.founder} is the founder of ${site.name} and leads every engagement directly. The work is diagnostic before it is creative: establish how generative engines currently read a business, isolate what blocks accurate citation, then fix those specific things.`,
     "The practice is deliberately narrow. It covers how AI search and answer systems discover, interpret, mention, summarize and cite a business — and nothing outside that.",
+    `${site.name} is based in Chennai, Tamil Nadu, India. Its initial specialization is local and home-service businesses in Chennai; it also works with businesses in other industries and across India remotely.`,
   ],
   expertise: [
     "Generative engine retrieval and citation behavior",
@@ -677,6 +829,7 @@ export const contactObjectives = [
 ]
 
 export const companyTypes = [
+  "Local / home services",
   "B2B SaaS",
   "Professional services",
   "E-commerce",
@@ -706,6 +859,117 @@ export const auditLimitations = [
   "An audit measures readiness and current citation presence. It does not predict a specific future ranking or revenue outcome.",
   "Signals are scored against our own published criteria, not against any engine's internal ranking system.",
   "Pages that are not publicly accessible cannot be assessed.",
+]
+
+// === HOMEPAGE: STARTING POINTS ===
+// Maps a symptom the buyer recognises to the service that fixes it. Copy is
+// drawn from each service's own `problem` / `whoNeedsIt`, so no new claims.
+export const startingPoints: { symptom: string; detail: string; serviceSlug: string }[] = [
+  {
+    symptom: "We don't know how AI describes us",
+    detail: "No visibility into whether ChatGPT, Gemini or Perplexity can find, understand and cite you.",
+    serviceSlug: "geo-audit",
+  },
+  {
+    symptom: "Competitors get cited instead of us",
+    detail: "Rivals take the answer slot for queries you should own.",
+    serviceSlug: "ai-visibility-optimization",
+  },
+  {
+    symptom: "AI gets our company wrong",
+    detail: "Engines conflate you with others or describe your offering incorrectly.",
+    serviceSlug: "entity-optimization",
+  },
+  {
+    symptom: "Our content ranks but is never quoted",
+    detail: "Pages are indexed, but your passages never make it into AI answers.",
+    serviceSlug: "answer-content-optimization",
+  },
+]
+
+// === HOMEPAGE: WHAT WE MEASURE ===
+export const answerEngines = ["ChatGPT", "Gemini", "Perplexity"]
+
+export const measuredSignals = [
+  {
+    name: "Citation share",
+    body: "How often engines cite you, against competitors, for the queries your buyers ask.",
+  },
+  {
+    name: "Description accuracy",
+    body: "Whether AI describes your company, people and offering correctly.",
+  },
+  {
+    name: "Answer-slot ownership",
+    body: "Who holds the cited answer for each priority query, and how that shifts.",
+  },
+  {
+    name: "Retrieved passages",
+    body: "Which of your pages and passages are actually pulled into answers.",
+  },
+]
+
+export const notMeasured = [
+  "Traffic estimates",
+  "Keyword rankings on their own",
+  "Pages published",
+  "Impressions without citations",
+]
+
+// === HOMEPAGE: FAQ ===
+// Also emitted as FAQPage structured data. Keep answers factual — they are
+// quoted by answer engines exactly as written.
+export const faqs: { question: string; answer: string }[] = [
+  {
+    question: "What is Generative Engine Optimization (GEO)?",
+    answer:
+      "GEO is the work of making a business easy for AI answer engines such as ChatGPT, Gemini and Perplexity to discover, understand, summarise and cite. It is not a rebrand of SEO: it targets the retrieval and citation layer those systems use to build an answer.",
+  },
+  {
+    question: "What is Lumen?",
+    answer:
+      "Lumen is a founder-led Generative Engine Optimization (GEO) consultancy based in Chennai, Tamil Nadu, India, founded by Harshan. It audits and improves how AI-assisted search systems such as ChatGPT, Gemini and Perplexity discover, understand and cite a business.",
+  },
+  {
+    question: "Where is Lumen based, and who do you work with?",
+    answer:
+      "Lumen is based in Chennai, India. It meets Chennai clients in person when useful and works remotely with businesses across India. The initial specialization is local and home-service businesses in Chennai, but Lumen also works with businesses in other industries.",
+  },
+  {
+    question: "Which AI engines do you work with?",
+    answer:
+      "We check how ChatGPT, Gemini and Perplexity mention and cite you for an agreed set of queries, and repeat the same checks over time. Each platform behaves differently, so results are reported per platform.",
+  },
+  {
+    question: "Where does an engagement start?",
+    answer:
+      "With a strategy call, then usually a GEO Audit. The audit gives a scored baseline of how engines see you today and a prioritised roadmap, so later work targets the specific gaps that block citation.",
+  },
+  {
+    question: "How is success measured?",
+    answer:
+      "Against a baseline taken before any changes: citation share for priority queries, the accuracy of how AI describes you, and who holds the answer slot. We don't report traffic estimates or page counts as results.",
+  },
+  {
+    question: "Can you guarantee we will be cited?",
+    answer:
+      "No. Generative engines vary by query, region, account and moment, and no one controls their output. We improve the signals engines rely on and measure whether citation actually changed, including when it didn't.",
+  },
+  {
+    question: "How long before we see a change?",
+    answer:
+      "It depends on how far the starting point is from citation-ready and how often the engines refresh what they retrieve. We track citations against the baseline on a recurring schedule, so you see movement, or the lack of it, as it happens.",
+  },
+  {
+    question: "Do you need access to our private systems?",
+    answer:
+      "No. Audits read the same publicly accessible pages an AI crawler reads. Logged-in areas, private systems and analytics accounts are not accessed.",
+  },
+  {
+    question: "How much does it cost?",
+    answer:
+      "Pricing depends on scope: an audit on its own, ongoing optimisation, or monitoring. We agree scope and price after the strategy call, once we know what engines are missing about you.",
+  },
 ]
 
 // === BUSINESS CONTACT DETAILS ===

@@ -37,12 +37,8 @@ export default function ContactPage() {
     "@type": "ContactPage",
     name: `Contact ${site.name}`,
     url: `${site.domain}/contact`,
-    mainEntity: {
-      "@type": "Organization",
-      name: site.name,
-      email: site.email,
-      url: site.domain,
-    },
+    isPartOf: { "@id": `${site.domain}/#website` },
+    mainEntity: { "@id": `${site.domain}/#organization` },
   }
 
   return (

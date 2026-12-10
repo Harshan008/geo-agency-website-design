@@ -8,9 +8,16 @@ export function ResultCard({ study }: { study: ResultStudy }) {
       href={`/results/${study.slug}`}
       className="glow-interactive group flex flex-col gap-4 rounded-2xl border border-border bg-card/40 p-6 transition-colors hover:border-primary/40 hover:bg-card"
     >
-      <div className="flex items-center justify-between text-xs">
-        <span className="rounded-full border border-primary/30 px-2.5 py-0.5 uppercase tracking-[0.12em] text-primary">
-          {study.type}
+      <div className="flex items-center justify-between gap-2 text-xs">
+        <span className="flex flex-wrap gap-2">
+          <span className="rounded-full border border-primary/30 px-2.5 py-0.5 uppercase tracking-[0.12em] text-primary">
+            {study.type}
+          </span>
+          {study.status === "illustrative" && (
+            <span className="rounded-full border border-border bg-muted/50 px-2.5 py-0.5 uppercase tracking-[0.12em] text-muted-foreground">
+              Illustrative example
+            </span>
+          )}
         </span>
         <ArrowUpRight className="size-5 text-muted-foreground transition-colors group-hover:text-primary" />
       </div>

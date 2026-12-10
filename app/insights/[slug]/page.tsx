@@ -8,7 +8,9 @@ import { CtaLink } from "@/components/cta-link"
 import { CtaBand } from "@/components/cta-band"
 import { Badge } from "@/components/badge"
 import { formatDate } from "@/lib/format"
-import { insights, site } from "@/lib/site"
+import Link from "next/link"
+import { insights, services, site } from "@/lib/site"
+import { JsonLd, absoluteUrl, graph, ids, webPageSchema } from "@/lib/schema"
 
 export function generateStaticParams() {
   return insights.map((insight) => ({ slug: insight.slug }))
@@ -55,26 +57,30 @@ export default async function InsightPage({
 
   const related = insights.filter((i) => i.slug !== insight.slug).slice(0, 2)
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: insight.title,
-    description: insight.thesis,
-    articleSection: insight.category,
-    datePublished: insight.published,
-    dateModified: insight.updated,
-    author: { "@type": "Person", name: insight.author },
-    publisher: { "@type": "Organization", name: site.name },
-    url: `${site.domain}/insights/${insight.slug}`,
-    mainEntityOfPage: `${site.domain}/insights/${insight.slug}`,
-  }
+  const relatedService = services.find((s) => s.slug === insight.relatedService)
+  const path = `/insights/${insight.slug}`
+  const jsonLd = graph(
+    webPageSchema({ path, name: insight.title, description: insight.thesis }),
+    {
+      "@type": "BlogPosting",
+      "@id": `${absoluteUrl(path)}#article`,
+      headline: insight.title,
+      description: insight.thesis,
+      articleSection: insight.category,
+      datePublished: insight.published,
+      dateModified: insight.updated,
+      inLanguage: "en",
+      author: { "@id": ids.founder },
+      publisher: { "@id": ids.organization },
+      url: absoluteUrl(path),
+      mainEntityOfPage: { "@id": `${absoluteUrl(path)}#webpage` },
+      citation: insight.sources.map((s) => s.url),
+    },
+  )
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
 
       <PageHeader
         eyebrow={insight.category}
@@ -87,7 +93,9 @@ export default async function InsightPage({
 
       <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border/60 pb-6 text-sm text-muted-foreground">
-          <span className="text-foreground">{insight.author}</span>
+          <Link href="/about" rel="author" className="text-foreground hover:text-primary">
+            {insight.author}, {site.founderRole}
+          </Link>
           <span aria-hidden>·</span>
           <span>
             Published{" "}
@@ -218,9 +226,22 @@ export default async function InsightPage({
         </section>
 
         <div className="mt-14 flex flex-col gap-6">
-          <Callout title="Ready to improve your traction?">
-            The signals in this article are what generative engines use to cite or ignore your business.
-            A strategy call helps you prioritize which ones to focus on first.
+          <Callout title="Put this into practice">
+            {relatedService ? (
+              <>
+                The work described here is covered by{" "}
+                <Link href={`/services/${relatedService.slug}`} className="text-primary hover:underline">
+                  {relatedService.name}
+                </Link>
+                , and the measurement approach by the{" "}
+                <Link href="/methodology" className="text-primary hover:underline">
+                  {site.name} methodology
+                </Link>
+                . A strategy call helps you decide which to focus on first.
+              </>
+            ) : (
+              <>A strategy call helps you decide which of these signals to focus on first.</>
+            )}
           </Callout>
           <div className="flex flex-col gap-3 sm:flex-row">
             <CtaLink href="/contact" size="lg">

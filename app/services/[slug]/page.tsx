@@ -1,12 +1,13 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
-import { ArrowUpRight, Check } from "lucide-react"
+import { ArrowUpRight, Check, Minus } from "lucide-react"
 import { PageHeader } from "@/components/page-header"
 import { CtaBand } from "@/components/cta-band"
 import { Callout } from "@/components/callout"
 import { CtaLink } from "@/components/cta-link"
 import { services, site } from "@/lib/site"
+import { JsonLd, absoluteUrl, areaServed, graph, ids, webPageSchema } from "@/lib/schema"
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }))
@@ -21,9 +22,14 @@ export async function generateMetadata({
   const service = services.find((s) => s.slug === slug)
   if (!service) return {}
   return {
-    title: service.name,
-    description: service.summary,
+    title: `${service.name} Service`,
+    description: `${service.summary} ${service.deliverable}`.slice(0, 300),
     alternates: { canonical: `/services/${service.slug}` },
+    openGraph: {
+      title: `${service.name} | ${site.name}`,
+      description: service.summary,
+      url: `/services/${service.slug}`,
+    },
   }
 }
 
@@ -38,21 +44,29 @@ export default async function ServiceDetailPage({
 
   const others = services.filter((s) => s.slug !== service.slug).slice(0, 3)
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: service.name,
-    description: service.summary,
-    provider: { "@type": "Organization", name: site.name },
-    serviceType: "Generative Engine Optimization",
-  }
+  const path = `/services/${service.slug}`
+  const jsonLd = graph(
+    webPageSchema({
+      path,
+      name: service.name,
+      description: service.summary,
+      extra: { mainEntity: { "@id": `${absoluteUrl(path)}#service` } },
+    }),
+    {
+      "@type": "Service",
+      "@id": `${absoluteUrl(path)}#service`,
+      name: service.name,
+      description: service.summary,
+      url: absoluteUrl(path),
+      provider: { "@id": ids.organization },
+      serviceType: "Generative Engine Optimization",
+      areaServed,
+    },
+  )
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <PageHeader
         eyebrow="Service"
         title={service.name}
@@ -104,6 +118,60 @@ export default async function ServiceDetailPage({
           <Callout title="What you get">
             {service.deliverable}
           </Callout>
+
+          <section className="flex flex-col gap-4">
+            <h2 className="text-sm uppercase tracking-[0.14em] text-primary/70">
+              What is measured
+            </h2>
+            <ul className="flex flex-col gap-3">
+              {service.measured.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary">
+                    <Check className="size-3" />
+                  </span>
+                  <span className="leading-relaxed text-foreground/90">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="flex flex-col gap-4">
+            <h2 className="text-sm uppercase tracking-[0.14em] text-primary/70">
+              Not included
+            </h2>
+            <ul className="flex flex-col gap-3">
+              {service.outOfScope.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground">
+                    <Minus className="size-3" />
+                  </span>
+                  <span className="leading-relaxed text-muted-foreground">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="flex flex-col gap-3">
+            <h2 className="text-sm uppercase tracking-[0.14em] text-primary/70">
+              How to begin
+            </h2>
+            <p className="text-lg leading-relaxed text-foreground/90">
+              {service.start}
+            </p>
+          </section>
+
+          <p className="rounded-2xl border border-border bg-muted/40 p-5 text-sm leading-relaxed text-muted-foreground">
+            <strong className="text-foreground">What we can and can&apos;t promise.</strong>{" "}
+            AI outputs vary over time and by platform, query, location, model
+            and the sources available. {site.name} can improve how ready your
+            business is to be found and understood, and measure the visibility
+            we observe. We cannot control what any platform recommends or
+            cites. See the{" "}
+            <Link href="/methodology" className="text-primary hover:underline">
+              methodology
+            </Link>{" "}
+            for how measurement works.
+          </p>
 
           <div className="flex flex-col gap-3 sm:flex-row">
             <CtaLink href="/contact" size="lg">
